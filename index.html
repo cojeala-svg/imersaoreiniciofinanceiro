@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imersão Reinício Financeiro — CL Consultoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #12127a;
+    --navy-deep: #0b0b5e;
+    --navy-light: #1a1a99;
+    --pink: #e87db0;
+    --pink-light: #f0a0c8;
+    --white: #ffffff;
+    --cream: #fdf8f5;
+    --gray: #f4f4f8;
+    --text: #1a1a2e;
+    --muted: #6b6b8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 30%, rgba(232,125,176,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 70%, rgba(26,26,153,0.4) 0%, transparent 60%);
+  }
+
+  /* arrow pattern */
+  .hero-arrows {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+  .hero-arrows svg { width: 100%; height: 100%; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,125,176,0.15);
+    border: 1px solid rgba(232,125,176,0.4);
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 88px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    position: relative;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    line-height: 1.7;
+    margin: 24px auto 48px;
+    font-weight: 300;
+    position: relative;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    position: relative;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+  }
+
+  .hero-meta-item .icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(232,125,176,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hero-meta-item .icon svg { width: 16px; height: 16px; fill: var(--pink); }
+
+  .hero-meta-item .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+  }
+
+  .hero-meta-item .value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    display: block;
+  }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--pink);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 18px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.25s;
+    position: relative;
+    animation: fadeUp 0.8s 0.6s ease both;
+    box-shadow: 0 8px 32px rgba(232,125,176,0.35);
+  }
+
+  .btn-cta:hover {
+    background: var(--pink-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(232,125,176,0.45);
+  }
+
+  .btn-cta svg { width: 20px; height: 20px; fill: white; }
+
+  .hero-urgency {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    position: relative;
+    animation: fadeUp 0.8s 0.75s ease both;
+  }
+
+  .hero-urgency span {
+    color: var(--pink);
+    font-weight: 600;
+  }
+
+  /* ── PROBLEM ── */
+  .section {
+    padding: 96px 24px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .container-sm {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .problem {
+    background: var(--cream);
+  }
+
+  .problem-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .problem-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .problem-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 17px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .problem-list li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--pink);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .problem-highlight {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 32px 40px;
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problem-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--pink);
+  }
+
+  /* ── WHAT IS ── */
+  .what-is {
+    background: var(--white);
+  }
+
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .what-card {
+    background: var(--gray);
+    border-radius: 8px;
+    padding: 28px;
+    border-left: 3px solid var(--pink);
+  }
+
+  .what-card h4 {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .what-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .not-box {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 28px 36px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .not-box .x {
+    font-size: 32px;
+    color: var(--pink);
+    font-weight: 900;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .not-box p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .not-box strong { color: var(--pink); }
+
+  /* ── FOR WHO ── */
+  .for-who {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .for-who .section-title { color: var(--white); }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .check-list li .check {
+    width: 24px;
+    height: 24px;
+    background: var(--pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .check-list li .check svg {
+    width: 12px;
+    height: 12px;
+    fill: white;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    background: var(--white);
+  }
+
+  .pillars-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .pillar {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 24px;
+    align-items: start;
+    transition: transform 0.2s;
+  }
+
+  .pillar:hover { transform: translateX(6px); }
+
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--pink);
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .pillar h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .pillar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pillar ul li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .pillar ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--pink);
+    font-size: 13px;
+  }
+
+  /* ── INCLUDES ── */
+  .includes {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .includes .section-title { color: var(--white); }
+
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .include-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(232,125,176,0.2);
+    border-radius: 8px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .include-card .icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(232,125,176,0.15);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .include-card .icon svg { width: 22px; height: 22px; fill: var(--pink); }
+
+  .include-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ── AGENDA ── */
+  .agenda { background: var(--cream); }
+
+  .agenda-days {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .day-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(18,18,122,0.08);
+  }
+
+  .day-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 28px;
+  }
+
+  .day-header .day-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .day-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .day-header .time {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .day-body { padding: 28px; }
+
+  .day-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .day-body ul li {
+    font-size: 14px;
+    color: var(--text);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .day-body ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--white); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .price-card {
+    border-radius: 8px;
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+  }
+
+  .price-card.promo {
+    background: var(--navy);
+    color: var(--white);
+    border: 2px solid var(--pink);
+  }
+
+  .price-card.normal {
+    background: var(--gray);
+    color: var(--text);
+    border: 2px solid transparent;
+  }
+
+  .price-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .price-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .price-card.normal h3 { color: var(--navy); }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--pink);
+    margin-bottom: 8px;
+  }
+
+  .price-card.normal .price-amount { color: var(--navy); }
+
+  .price-unit {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .price-card.normal .price-unit { color: var(--muted); }
+
+  .promo-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pink);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* ── URGENCY ── */
+  .urgency {
+    background: var(--navy);
+    padding: 60px 24px;
+  }
+
+  .urgency-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .urgency h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .urgency p {
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .urgency strong { color: var(--pink); }
+
+  .spots-bar {
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    height: 8px;
+    margin: 28px 0 12px;
+    overflow: hidden;
+  }
+
+  .spots-fill {
+    background: var(--pink);
+    width: 65%;
+    height: 100%;
+    border-radius: 100px;
+    animation: fillBar 1.5s 0.5s ease both;
+  }
+
+  .spots-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 36px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--cream);
+    padding: 96px 24px;
+    text-align: center;
+  }
+
+  .cta-final .section-title { margin-bottom: 16px; }
+
+  .cta-final p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25d366;
+    color: white;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 20px 44px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.3);
+  }
+
+  .btn-whatsapp:hover {
+    background: #1fb955;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(37,211,102,0.4);
+  }
+
+  .btn-whatsapp svg { width: 22px; height: 22px; fill: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-deep);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .footer-logo .arrow-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--pink);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-logo .arrow-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: white;
+  }
+
+  .footer-logo span {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Divider */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--pink);
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fillBar {
+    from { width: 0; }
+    to { width: 65%; }
+  }
+
+  /* Responsive */
+  @media (max-width: 680px) {
+    .what-grid,
+    .agenda-days,
+    .pricing-grid { grid-template-columns: 1fr; }
+
+    .pillar { grid-template-columns: 1fr; }
+    .pillar-num { font-size: 36px; }
+
+    .not-box { flex-direction: column; text-align: center; }
+
+    .hero-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">10 e 11 de Abril · Mocâmedes</div>
+  <h1>Reinício<br><em>Financeiro</em></h1>
+  <p class="hero-sub">Dois dias para reorganizar completamente a sua vida financeira — com clareza, método e um plano real nas mãos.</p>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div>
+        <span class="label">Local</span>
+        <span class="value">Academia Mais Valor</span>
+      </div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+      </div>
+      <div>
+        <span class="label">Datas</span>
+        <span class="value">10 e 11 de Abril de 2026</span>
+      </div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <div>
+        <span class="label">Vagas</span>
+        <span class="value">Apenas 30 participantes</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/244924850070?text=Olá%20Coragem!%20Quero%20me%20inscrever%20na%20Imersão%20Reinício%20Financeiro." class="btn-cta" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    Quero a Minha Vaga
+  </a>
+  <p class="hero-urgency">⚡ Lote promocional: <span>25.000 Kz</span> — válido para as primeiras vagas</p>
+
+  <div class="hero-arrows">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 L40,10 L80,40 L120,10 L160,40 L200,10 L240,40 L280,10 L320,40 L360,10 L400,40 L440,10 L480,40 L520,10 L560,40 L600,10 L640,40 L680,10 L720,40 L760,10 L800,40 L840,10 L880,40 L920,10 L960,40 L1000,10 L1040,40 L1080,10 L1120,40 L1160,10 L1200,40 L1240,10 L1280,40 L1320,10 L1360,40 L1400,10 L1440,40" stroke="#e87db0" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section problem">
+  <div class="container-sm">
+    <span class="section-label">A Realidade</span>
+    <div class="divider"></div>
+    <h2 class="section-title">Trabalha todos os meses… mas o dinheiro continua a ser um <em>problema?</em></h2>
+    <p class="problem-text">Muitas pessoas vivem a mesma realidade:</p>
+    <ul class="problem-list">
+      <li>Trabalham todos os meses</li>
+      <li>Recebem o salário</li>
+      <li>Pagam as contas</li>
+      <li>E no final… o dinheiro desaparece</li>
+    </ul>
+    <p class="problem-text">Sem poupança. Sem segurança financeira. Sem um plano claro para o futuro.</p>
+    <div class="problem-highlight">
+      "A verdade é que ninguém nos ensinou a gerir dinheiro."
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="section what-is">
+  <div class="container-sm">
+    <span class="section-label">O Evento</span>
+    <div class="divider"></div>
+    <h2 class="section-title">O que é a Imersão <em>Reinício Financeiro?</em></h2>
+    <p class="problem-text">É um programa intensivo de dois dias criado para ajudar pessoas comuns a transformar a sua relação com o dinheiro.</p>
+
+    <div class="what-grid">
+      <div class="what-card">
+        <h4>Compreender o dinheiro</h4>
+        <p>Como o dinheiro realmente funciona e o que nos impede de avançar.</p>
+      </div>
+      <div class="what-card">
+        <h4>Reorganizar as finanças</h4>
+        <p>Método prático para pôr ordem completa na sua vida financeira.</p>
+      </div>
+      <div class="what-card">
+        <h4>Eliminar hábitos destrutivos</h4>
+        <p>Identificar e cortar o que sabota a sua estabilidade financeira.</p>
+      </div>
+      <div class="what-card">
+        <h4>Construir um sistema</h4>
+        <p>Criar uma estrutura de estabilidade financeira duradoura.</p>
+      </div>
+    </div>
+
+    <div class="not-box">
+      <div class="x">✕</div>
+      <p>Isto <strong>não é uma palestra motivacional.</strong><br>É uma experiência prática de transformação financeira — você sai com um plano real nas mãos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="section for-who">
+  <div class="container-sm">
+    <span class="section-label">Para Quem É</span>
+    <div class="divider"></div>
+    <h2 class="section-title">Esta imersão foi criada <em>para si</em></h2>
+
+    <ul class="check-list">
+      <li>
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        Trabalha mas não consegue poupar
+      </li>
+      <li>
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        Sente que o dinheiro desaparece rapidamente
+      </li>
+      <li>
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        Vive com pressão financeira constante
+      </li>
+      <li>
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        Quer organizar definitivamente as suas finanças
+      </li>
+      <li>
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        Deseja construir estabilidade financeira real
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="section pillars">
+  <div class="container">
+    <div style="max-width:680px">
+      <span class="section-label">Conteúdo</span>
+      <div class="divider"></div>
+      <h2 class="section-title">O que vai aprender nos <em>dois dias</em></h2>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div>
+          <h3>A Psicologia do Dinheiro</h3>
+          <ul>
+            <li>Como a nossa educação influencia as decisões financeiras</li>
+            <li>Hábitos que sabotam a estabilidade financeira</li>
+            <li>Como desenvolver mentalidade financeira saudável</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div>
+          <h3>Como o Dinheiro Funciona</h3>
+          <ul>
+            <li>O verdadeiro mecanismo das finanças pessoais</li>
+            <li>O erro que leva muitas pessoas ao endividamento</li>
+            <li>Como criar fluxo financeiro positivo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div>
+          <h3>Organização Financeira</h3>
+          <ul>
+            <li>Como construir um orçamento simples e funcional</li>
+            <li>Como controlar despesas sem sofrimento</li>
+            <li>Como organizar o dinheiro mensalmente</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div>
+          <h3>O Poder da Poupança</h3>
+          <ul>
+            <li>Como criar o seu fundo de emergência</li>
+            <li>Estratégias para poupar mesmo com rendimento limitado</li>
+            <li>Como construir segurança financeira</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">05</div>
+        <div>
+          <h3>Plano de Vida Financeira</h3>
+          <ul>
+            <li>Construção do seu plano financeiro pessoal</li>
+            <li>Metas financeiras de curto e longo prazo</li>
+            <li>Estratégia para estabilidade financeira duradoura</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDES -->
+<section class="section includes">
+  <div class="container">
+    <span class="section-label">O Que Recebe</span>
+    <div class="divider"></div>
+    <h2 class="section-title">Tudo incluído <em>na sua inscrição</em></h2>
+
+    <div class="includes-grid">
+      <div class="include-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+        <p>Workbook completo do participante</p>
+      </div>
+      <div class="include-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+        <p>Planilha profissional de gestão financeira</p>
+      </div>
+      <div class="include-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg></div>
+        <p>Exercícios práticos de diagnóstico financeiro</p>
+      </div>
+      <div class="include-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+        <p>Certificado de participação</p>
+      </div>
+      <div class="include-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+        <p>Grupo exclusivo de acompanhamento</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="section agenda">
+  <div class="container">
+    <span class="section-label">Agenda</span>
+    <div class="divider"></div>
+    <h2 class="section-title">Os dois <em>dias do evento</em></h2>
+
+    <div class="agenda-days">
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-num">Dia 1</span>
+          <h3>Sexta-feira</h3>
+          <span class="time">10 de Abril · 16h00 — 19h00</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li>A Psicologia do Dinheiro</li>
+            <li>Como o Dinheiro Realmente Funciona</li>
+            <li>Diagnóstico da sua vida financeira</li>
+            <li>Identificação dos hábitos destrutivos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-num">Dia 2</span>
+          <h3>Sábado</h3>
+          <span class="time">11 de Abril · 15h00 — 18h00</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li>Organização Financeira na Prática</li>
+            <li>Construção do Orçamento Pessoal</li>
+            <li>O Poder da Poupança</li>
+            <li>Plano Financeiro de 12 Meses</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto">
+      <span class="section-label">Investimento</span>
+      <div class="divider" style="margin:0 auto 24px"></div>
+      <h2 class="section-title">Escolha o <em>seu lote</em></h2>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card promo">
+        <div class="promo-badge">⚡ Lote Promocional</div>
+        <span class="price-tag">Primeiras vagas</span>
+        <h3>Acesso Antecipado</h3>
+        <div class="price-amount">25.000</div>
+        <span class="price-unit">Kwanzas</span>
+        <a href="https://wa.me/244924850070?text=Olá%20Coragem!%20Quero%20me%20inscrever%20no%20Lote%20Promocional%20da%20Imersão%20Reinício%20Financeiro." class="btn-cta" target="_blank" style="font-size:14px; padding:14px 24px; margin-top:8px; display:inline-flex; animation:none;">
+          Garantir Esta Vaga
+        </a>
+      </div>
+
+      <div class="price-card normal">
+        <span class="price-tag" style="color:var(--muted)">Lote Normal</span>
+        <h3>Acesso Normal</h3>
+        <div class="price-amount">30.000</div>
+        <span class="price-unit" style="color:var(--muted)">Kwanzas</span>
+        <a href="https://wa.me/244924850070?text=Olá%20Coragem!%20Quero%20me%20inscrever%20na%20Imersão%20Reinício%20Financeiro." class="btn-cta" target="_blank" style="font-size:14px; padding:14px 24px; margin-top:8px; display:inline-flex; animation:none; background:var(--navy);">
+          Inscrever-me
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section class="urgency">
+  <div class="urgency-inner">
+    <h2>Vagas <em style="color:var(--pink)">muito limitadas</em></h2>
+    <p>A imersão está limitada a <strong>apenas 30 participantes</strong> para garantir uma experiência próxima, prática e transformadora.</p>
+    <p>Quando as vagas terminarem, as inscrições serão encerradas.</p>
+    <div class="spots-bar">
+      <div class="spots-fill"></div>
+    </div>
+    <p class="spots-label">As vagas estão a ser preenchidas rapidamente</p>
+    <a href="https://wa.me/244924850070?text=Olá%20Coragem!%20Quero%20me%20inscrever%20na%20Imersão%20Reinício%20Financeiro." class="btn-cta" target="_blank" style="animation:none;">
+      <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Quero a Minha Vaga Agora
+    </a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <span class="section-label">Inscrição</span>
+    <div class="divider" style="margin:0 auto 24px"></div>
+    <h2 class="section-title">Pronto para <em>reiniciar?</em></h2>
+    <p>Clique abaixo e fale connosco directamente pelo WhatsApp para garantir a sua vaga na Imersão Reinício Financeiro.</p>
+    <a href="https://wa.me/244924850070?text=Olá%20Coragem!%20Quero%20me%20inscrever%20na%20Imersão%20Reinício%20Financeiro." class="btn-whatsapp" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Inscrever pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="arrow-icon">
+      <svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6v12zm8-12v12l6-6-6-6z"/></svg>
+    </div>
+    <span>CL Consultoria e Formações</span>
+  </div>
+  <p>© 2026 CL Consultoria e Formações · Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
